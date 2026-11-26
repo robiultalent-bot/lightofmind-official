@@ -115,10 +115,12 @@ function show(d){
  var k=d.contact||{};
  ct.appendChild(document.createTextNode(k.text||""));
  ct.appendChild(el("br"));ct.appendChild(emailBox());
+ ct.appendChild(el("br"));ct.appendChild(waBtn("💬 হোয়াটসঅ্যাপে মেসেজ: এমডি রবিউল ইসলাম হাওলাদার",W1));ct.appendChild(el("br"));ct.appendChild(waBtn("💬 হোয়াটসঅ্যাপে মেসেজ: এইচ. এম. সম্রাট",W2));
  ct.appendChild(el("br"));ct.appendChild(link("","privacy.html","গোপনীয়তা নীতি"));
 }
 
-var EM="cm9iaW9sLnRhbGVudGJvdEBnbWFpbC5jb20=";
+var EM="bWRyb2JpdWxpc2xhbWhhd2xhZGVyMEBnbWFpbC5jb20=",EM2="bTI4Mjk5Nzk5QGdtYWlsLmNvbQ==",W1="ODgwMTgyOTkxMTk5NQ==",W2="ODgwMTg3NDU3OTgyNA==";
+function waBtn(t,w){var b=el("button","bt",t);b.type="button";b.onclick=function(){window.open("https://wa.me/"+atob(w)+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি মনের আলো ওয়েবসাইট থেকে মেসেজ করছি।"),"_blank")};return b}
 var BN="০১২৩৪৫৬৭৮৯";
 function bn(n){return String(n).replace(/\d/g,function(d){return BN[d]})}
 function norm(s){return String(s||"").replace(/[০-৯]/g,function(d){return BN.indexOf(d)}).replace(/\D/g,"")}
@@ -142,8 +144,8 @@ function emailBox(){
   ok1.onclick=function(){
    if(Number(norm(inp.value))===sum&&norm(inp.value)!==""){
     var m=atob(EM);
-    box.textContent="";box.appendChild(document.createTextNode("ইমেইল: "));
-    box.appendChild(link("","mailto:"+m,m));
+    box.textContent="";box.appendChild(document.createTextNode("এমডি রবিউল ইসলাম হাওলাদার: "));box.appendChild(link("","mailto:"+m,m));
+    var m2=atob(EM2);box.appendChild(el("br"));box.appendChild(document.createTextNode("এইচ. এম. সম্রাট: "));box.appendChild(link("","mailto:"+m2,m2));
     var cp=el("button","","কপি করুন");cp.type="button";
     var st=el("div","");st.setAttribute("role","status");st.setAttribute("aria-live","polite");
     cp.onclick=function(){try{navigator.clipboard.writeText(m).then(function(){st.textContent="কপি হয়েছে"},function(){st.textContent="কপি করা যায়নি"})}catch(e){st.textContent="কপি করা যায়নি"}};

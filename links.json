@@ -32,13 +32,13 @@
   "downloads": [
     {
       "name": "মনের আলো (Android অ্যাপ)",
-      "description": "গিটহাব থেকে সর্বশেষ সংস্করণ ডাউনলোড করুন।",
+      "description": "সর্বশেষ সংস্করণ সরাসরি নামান। আগে ফোনের সেটিংসে অজানা উৎস থেকে ইনস্টলের অনুমতি দিতে হতে পারে।",
       "button": "⬇ অ্যাপ ডাউনলোড করুন",
-      "url": "https://github.com/robiultalent-bot/lightofmind-official/releases/latest"
+      "url": "https://github.com/robiultalent-bot/Mdrobiulislam-Hawlader/releases/latest/download/app-release.apk"
     }
   ],
   "contact": {
     "text": "তৈরি করেছেন: এমডি রবিউল ইসলাম হাওলাদার (মূল ডেভেলপার) ও এইচ. এম. সম্রাট (পার্টনার)",
-    "email": "robiol.talentbot@gmail.com"
+    "email": "mdrobiulislamhawlader0@gmail.com"
   }
 }
