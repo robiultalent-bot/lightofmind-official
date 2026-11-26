@@ -118,6 +118,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;
  <button id="tn" type="button" hidden>🎵 লাইভের বাজনা বাজান</button>
  <button id="bt" type="button" hidden>🥁 বিট: বন্ধ</button>
  <button id="gj" type="button" class="sec" hidden>🎤 গেস্ট হিসেবে কথা বলতে চাই</button>
+ <button id="gk" type="button" class="sec" hidden>❌ কথা বন্ধ করুন বা অনুরোধ বাতিল করুন</button>
  <div id="gq"></div>
  <audio id="la" playsinline></audio>
  <p><small>এখন আপনি লাইভ করতে পারবেন। আপনার কণ্ঠ শ্রোতারা সরাসরি শুনতে পাবে। ইয়ারফোন লাগিয়ে নিন। লাইভে না ঢুকলে গান বাছাই করা যাবে না।</small></p>
@@ -1145,7 +1146,10 @@ function creatorPoll(){
     if(LV.gq[id])return;
     LV.gq[id]=1;
     var b=el("button","🎤 অনুমোদন দিন: "+String(r.n||"গেস্ট").slice(0,20)+" কথা বলতে চান");b.type="button";
-    b.onclick=function(){b.remove();var gid=r.u||id;LV.gOk[id]=gid;jput("gok/"+gid,{t:Date.now()});connect(id,true);say("অনুমোদন দেওয়া হয়েছে। গেস্ট যুক্ত হচ্ছেন।")};
+    b.onclick=function(){b.remove();var gid=r.u||id;LV.gOk[id]=gid;jput("gok/"+gid,{t:Date.now()});connect(id,true);say("অনুমোদন দেওয়া হয়েছে। গেস্ট যুক্ত হচ্ছেন।");
+     var kb=el("button","❌ কল কাটুন: "+String(r.n||"গেস্ট").slice(0,20));kb.type="button";
+     kb.onclick=function(){kb.remove();try{if(LV.peers[id])LV.peers[id].close()}catch(e){}delete LV.peers[id];delete LV.gOk[id];LV.seen[id]=1;jdel("gok/"+gid);jput("kick/"+gid,{t:Date.now()});say("গেস্টের কল কেটে দেওয়া হয়েছে।")};
+     $("gq").appendChild(kb)};
     $("gq").appendChild(b);say("একজন গেস্ট কথা বলতে চান। অনুমোদন বোতাম আছে।");
    }else if(Object.keys(LV.peers).length<8)connect(id,false);
   });
@@ -1237,12 +1241,25 @@ function liveWatch(d){
 $("gj").onclick=function(){
  if(!navigator.mediaDevices){say("এই ব্রাউজারে মাইক চলবে না।");return}
  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}}).then(function(st){
-  guestStop();leaveLive();LV.tries=0;LV.gst=st;joinLive(st);
+  guestStop();leaveLive();LV.tries=0;jdel("kick/"+UID);LV.gst=st;LV.gat=Date.now();joinLive(st);
   say("অনুরোধ পাঠানো হয়েছে। সঞ্চালক এখন গান চালাতে বা বিরতিতে থাকতে পারেন, দেখলেই অনুমোদন দেবেন। অনুমোদন পেলে আপনাকে জানানো হবে। ইয়ারফোন লাগিয়ে অপেক্ষা করুন।");
  }).catch(function(){say("মাইকের অনুমতি পাওয়া যায়নি।")});
 };
 
 
+/* গেস্টের বাতিল বা কল কাটা, আর সঞ্চালক কেটে দিলে মাইক বন্ধ */
+function guestCancel(m){
+ guestStop();leaveLive();LV.tries=0;
+ jdel("gok/"+UID);
+ say(m||"আপনি কথা বলা বন্ধ করেছেন। এখন আগের মতো শ্রোতা হিসেবে রেডিও শুনতে পারবেন।");
+ if(LV.remote&&started)setTimeout(function(){joinLive(null)},1000);
+}
+$("gk").onclick=function(){guestCancel()};
+setInterval(function(){$("gk").hidden=!LV.gst},600);
+setInterval(function(){
+ if(!LV.gst)return;
+ jget("kick/"+UID).then(function(k){if(k&&LV.gst){jdel("kick/"+UID);guestCancel("সঞ্চালক আপনার কথা বলা বন্ধ করেছেন। আপনি এখন শ্রোতা।")}});
+},2500);
 window.addEventListener("pagehide",function(){try{if(LV.lid){var u=lvUrl("req/"+LV.lid);if(u)fetch(u,{method:"DELETE",keepalive:true})}var b=fbBase();if(b)fetch(b+"/presence/"+UID+".json",{method:"DELETE",keepalive:true})}catch(e){}});
 /* লাইভ চলছে কিনা আর কণ্ঠ পৌঁছাচ্ছে কিনা তার সূচক */
 LV.an=null;LV.lan=null;LV.remote=false;LV.lastBadge="";
