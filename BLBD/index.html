@@ -331,12 +331,15 @@ setInterval(function(){
   if(bufAt&&Date.now()-bufAt>12000){bufAt=0;CURV="";playItem(R.sIdx+1,0);return}
   var p=locate(Date.now());
   var it=S.items[p.i];
-  if(it&&it.id&&it.id===CURV&&player.getPlayerState()===1){
+  var ps=player.getPlayerState();
+  /* LOM-RESYNC: কল বা বাধায় গান থেমে গেলে ঘড়ির জায়গা থেকে আবার চালু */
+  if(ps===2&&$("pp").textContent.indexOf("থামান")>=0){radioSched();return}
+  if(it&&it.id&&it.id===CURV&&ps===1){
    var diff=Math.abs(player.getCurrentTime()-p.off);
-   if(diff>8){player.seekTo(p.off+0.5,true)}
+   if(diff>3){player.seekTo(p.off+0.5,true)}
   }
  }catch(e){}
-},5000);
+},3000);
 /* প্রতি ঘণ্টায় সময় ঘোষণা (ব্রাউজারের বাংলা কণ্ঠ), ঘোষণার সময় গানের শব্দ কমে */
 function dh(){
  var p=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()),h=0,m=0;
@@ -565,6 +568,7 @@ window.onYouTubeIframeAPIReady=function(){
   onStateChange:function(e){
    if(e.data===0&&AZ){endAzan();return}
    bufAt=(e.data===3)?Date.now():0;
+   if(e.data===1&&mode==="radio"&&!cur&&S&&radioOn&&!R.fix){try{var q=locate(Date.now()),qi=S.items[q.i];if(qi&&qi.id&&qi.id===CURV&&Math.abs(player.getCurrentTime()-q.off)>3)player.seekTo(q.off+0.3,true)}catch(x){}}
    if(e.data===1){try{var vd=player.getVideoData();if(vd&&okId(vd.video_id))setLk(vd.video_id);if(vd&&vd.author&&!$("sub").href.match(/youtube\.com\/(channel|results)/))showSub(vd.author,"")}catch(x){}}
    if(e.data===5&&R.pend){radioGot();return}
    if(e.data===1&&cur){
