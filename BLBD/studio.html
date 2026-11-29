@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
 </head>
 <body>
 <div class="w">
-<a class="bk" href="./">← রেডিওতে ফিরুন</a>
+<a class="bk" href="./">রেডিওতে ফিরুন</a>
 <h1>স্টুডিও ব্যবস্থাপনা</h1>
 <div class="c" id="lk">
  <label for="pw">এডমিন কোড</label>
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
  <div class="c"><h2>নতুন আবেদন</h2><div id="apps">লোড হচ্ছে...</div></div>
  <div class="c"><h2>অনুমোদিত ক্রিয়েটর</h2><div id="crs">লোড হচ্ছে...</div></div>
  <div class="c"><h2>সাম্প্রতিক কমেন্ট</h2><button id="cmr" type="button">নতুন করে লোড</button><div id="cms">লোড হচ্ছে...</div></div>
- <div class="c"><h2>গানের লাইব্রেরি</h2><p>ক্রিয়েটরদের চালানো গান। মুছলে তালিকা ও খোঁজা থেকে সরে যাবে, আর আবার জমা হবে না।</p><button id="lbr" type="button">নতুন করে লোড</button><button id="lbc" type="button" class="r">⚠️ সব জমা গান একবারে মুছুন</button><div id="lbs">লোড হচ্ছে...</div></div>
+ <div class="c"><h2>গানের লাইব্রেরি</h2><p>ক্রিয়েটরদের চালানো গান। মুছলে তালিকা ও খোঁজা থেকে সরে যাবে, আর আবার জমা হবে না।</p><button id="lbr" type="button">নতুন করে লোড</button><button id="lbc" type="button" class="r">সব জমা গান একবারে মুছুন</button><div id="lbs">লোড হচ্ছে...</div></div>
  <div class="c"><h2>ঘোষণা</h2>
   <label for="nt">ঘোষণার লেখা</label><textarea id="nt" maxlength="300"></textarea>
   <label for="nm">কত মিনিট দেখাবে</label><input id="nm" type="number" value="60" min="1" max="1440">
@@ -93,7 +93,7 @@ var MASTER=false;
 function fbWarn(t){
  var b=document.getElementById("fbw");
  if(!b){b=document.createElement("div");b.id="fbw";b.setAttribute("role","alert");b.style.cssText="background:#7a1d1d;color:#fff;padding:14px;margin:0 0 14px;border-radius:12px;line-height:1.7";document.body.insertBefore(b,document.body.firstChild)}
- b.textContent="⚠️ ফায়ারবেস ডেটাবেসের ফ্রি সীমা শেষ হয়ে গেছে বা বন্ধ হয়ে গেছে। এখন লাইভ, অনুমোদন, কমেন্ট ও সময়সূচি কাজ নাও করতে পারে। করণীয়: ১) console.firebase.google.com এ গিয়ে Realtime Database → Usage দেখুন। ২) ফ্রি সীমা প্রতি মাসের শুরুতে নতুন হয়। ৩) এখনই চালু করতে Blaze (পে-অ্যাজ-ইউ-গো) প্ল্যানে যেতে হয়, তাতে কার্ড লাগে। গেলে আগে Budget alert দিয়ে খরচের সীমা বেঁধে নিন। সার্ভারের উত্তর: "+String(t||"").slice(0,80);
+ b.textContent="ফায়ারবেস ডেটাবেসের ফ্রি সীমা শেষ হয়ে গেছে বা বন্ধ হয়ে গেছে। এখন লাইভ, অনুমোদন, কমেন্ট ও সময়সূচি কাজ নাও করতে পারে। করণীয়: ১) console.firebase.google.com এ গিয়ে Realtime Database Usage দেখুন। ২) ফ্রি সীমা প্রতি মাসের শুরুতে নতুন হয়। ৩) এখনই চালু করতে Blaze (পে-অ্যাজ-ইউ-গো) প্ল্যানে যেতে হয়, তাতে কার্ড লাগে। গেলে আগে Budget alert দিয়ে খরচের সীমা বেঁধে নিন। সার্ভারের উত্তর: "+String(t||"").slice(0,80);
 }
 function fbHealth(){
  var b=base();if(!b)return;
@@ -130,7 +130,7 @@ function admins(){
   ks.forEach(function(k){
    var x=d[k]||{},w=el("div");w.className="i";
    w.appendChild(el("b",String(x.n||"")));w.appendChild(el("div","যোগ হয়েছে: "+when(x.ts)));
-   var b=el("button","🚫 অনুমতি বাতিল");b.type="button";b.className="r";
+   var b=el("button","অনুমতি বাতিল");b.type="button";b.className="r";
    b.onclick=function(){del("/admins/"+k).then(function(){st("অ্যাডমিন বাতিল করা হয়েছে।");admins()})};
    w.appendChild(b);box.appendChild(w);
   });
@@ -162,7 +162,7 @@ function apps(){
    w.appendChild(el("div","বিষয়: "+String(a.tp||"")));
    var l2=el("div");l2.appendChild(link("নমুনা শুনুন বা দেখুন",a.sm));w.appendChild(l2);
    w.appendChild(el("div","সময়: "+when(a.ts)));
-   var ok=el("button","✅ অনুমোদন দিয়ে কোড বানান");ok.type="button";
+   var ok=el("button","অনুমোদন দিয়ে কোড বানান");ok.type="button";
    ok.onclick=function(){
     var code=rand10();
     sha(code).then(function(h){
@@ -175,7 +175,7 @@ function apps(){
      st("কোড তৈরি হয়েছে।");creators();
     });
    };
-   var no=el("button","❌ বাদ দিন");no.type="button";no.className="r";
+   var no=el("button","বাদ দিন");no.type="button";no.className="r";
    no.onclick=function(){del("/apps/"+k).then(function(){st("আবেদন বাদ দেওয়া হয়েছে।");apps()})};
    w.appendChild(ok);w.appendChild(no);box.appendChild(w);
   });
@@ -188,7 +188,7 @@ function creators(){
   ks.forEach(function(k){
    var c=d[k]||{},w=el("div");w.className="i";
    w.appendChild(el("b",String(c.n||"")));w.appendChild(el("div","চ্যানেল: "+String(c.ch||"")));
-   var b=el("button","🚫 অনুমতি বাতিল");b.type="button";b.className="r";
+   var b=el("button","অনুমতি বাতিল");b.type="button";b.className="r";
    b.onclick=function(){del("/creators/"+k).then(function(){st("বাতিল করা হয়েছে।");creators()})};
    w.appendChild(b);box.appendChild(w);
   });
@@ -203,9 +203,9 @@ function comments(){
    var n=Object.keys(rp[k]||{}).length;
    w.appendChild(el("b",String(c.n||"নামহীন")+(n?" (রিপোর্ট "+n+"টি)":"")));
    w.appendChild(el("div",String(c.t||"")));
-   var x=el("button","🗑️ মুছুন");x.type="button";x.className="r";
+   var x=el("button","মুছুন");x.type="button";x.className="r";
    x.onclick=function(){del("/comments/"+k).then(function(){st("কমেন্ট মোছা হয়েছে।");comments()})};
-   var bl=el("button","⛔ এই ব্যক্তিকে ব্লক");bl.type="button";bl.className="r";
+   var bl=el("button","এই ব্যক্তিকে ব্লক");bl.type="button";bl.className="r";
    bl.onclick=function(){if(c.u)put("/blocked/"+encodeURIComponent(c.u),1).then(function(){st("ব্লক করা হয়েছে।");comments()})};
    w.appendChild(x);w.appendChild(bl);box.appendChild(w);
   });
@@ -219,7 +219,7 @@ function libs(){
   ks.forEach(function(k){
    var x=d[k]||{},w=el("div");w.className="i";
    w.appendChild(el("b",String(x.title||k)));w.appendChild(el("div",String(x.channel||"")));
-   var b=el("button","🗑️ গান মুছুন");b.type="button";b.className="r";
+   var b=el("button","গান মুছুন");b.type="button";b.className="r";
    b.onclick=function(){put("/libban/"+k,1).then(function(){return del("/lib/"+k)}).then(function(){st("গান মোছা হয়েছে।");libs()})};
    w.appendChild(b);box.appendChild(w);
   });

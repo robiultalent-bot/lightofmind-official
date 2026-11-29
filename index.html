@@ -80,7 +80,7 @@ footer{text-align:center;margin:40px 0 20px;font-size:15px;color:#aab}
 <h2>শীঘ্রই আসছে</h2>
 <div class="c">বাজারদর, ব্লুটুথ স্কেল, সেলফি মোড ও আরও ভাষা।</div>
 <h2>BLBD রেডিও</h2>
-<div class="c"><b>BLBD বাংলাদেশ লাইভ ব্রডকাস্ট</b><br>১০টি স্লটে লাইভ অনুষ্ঠান ও Blind Talent এর গান, সারাদিন।<br><a class="bt" href="BLBD/">📻 রেডিও শুনুন</a></div>
+<div class="c"><b>BLBD বাংলাদেশ লাইভ ব্রডকাস্ট</b><br>১০টি স্লটে লাইভ অনুষ্ঠান ও Blind Talent এর গান, সারাদিন।<br><a class="bt" href="BLBD/">রেডিও শুনুন</a></div>
 <h2>ডাউনলোড</h2>
 <div id="dl"><div class="c">লোড হচ্ছে...</div></div>
 <h2>আমাদের চ্যানেল</h2>
@@ -95,7 +95,7 @@ footer{text-align:center;margin:40px 0 20px;font-size:15px;color:#aab}
 (function(){
 var ok=function(u){return /^(https:\/\/|mailto:)/.test(String(u||""))};
 var el=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function link(c,url,txt){var a=el("a",c,txt);a.href=url;if(url.indexOf("http")===0){a.target="_blank";a.rel="noopener noreferrer"}return a}
+function link(c,url,txt){var a=el("a",c,txt);a.href=url;if(/\.apk(\?|$)/i.test(url)){a.setAttribute("download","মনের-আলো.apk");a.rel="noopener"}else if(url.indexOf("http")===0){a.target="_blank";a.rel="noopener noreferrer"}return a}
 function fail(id){var b=document.getElementById(id);if(b){b.textContent="";b.appendChild(el("div","c","এই অংশ এখন লোড করা যাচ্ছে না। একটু পরে পাতাটি আবার খুলুন।"))}}
 function show(d){
  var dl=document.getElementById("dl");dl.textContent="";
@@ -115,7 +115,7 @@ function show(d){
  var k=d.contact||{};
  ct.appendChild(document.createTextNode(k.text||""));
  ct.appendChild(el("br"));ct.appendChild(emailBox());
- ct.appendChild(el("br"));ct.appendChild(waBtn("💬 হোয়াটসঅ্যাপে মেসেজ: এমডি রবিউল ইসলাম হাওলাদার",W1));ct.appendChild(el("br"));ct.appendChild(waBtn("💬 হোয়াটসঅ্যাপে মেসেজ: এইচ. এম. সম্রাট",W2));
+ ct.appendChild(el("br"));ct.appendChild(waBtn("হোয়াটসঅ্যাপে মেসেজ: এমডি রবিউল ইসলাম হাওলাদার",W1));ct.appendChild(el("br"));ct.appendChild(waBtn("হোয়াটসঅ্যাপে মেসেজ: এইচ. এম. সম্রাট",W2));
  ct.appendChild(el("br"));ct.appendChild(link("","privacy.html","গোপনীয়তা নীতি"));
 }
 
@@ -126,7 +126,7 @@ function bn(n){return String(n).replace(/\d/g,function(d){return BN[d]})}
 function norm(s){return String(s||"").replace(/[০-৯]/g,function(d){return BN.indexOf(d)}).replace(/\D/g,"")}
 function emailBox(){
  var box=el("div","cap");
- var b=el("button","eb","📧 ইমেইল দেখুন (ক্যাপচা)");b.type="button";box.appendChild(b);
+ var b=el("button","eb","ইমেইল দেখুন (ক্যাপচা)");b.type="button";box.appendChild(b);
  b.onclick=function(){
   b.remove();
   var a=1+Math.floor(Math.random()*9),c=1+Math.floor(Math.random()*9),sum=a+c;
@@ -134,7 +134,7 @@ function emailBox(){
   var qs=el("div","",q);qs.id="cq";
   var lab=el("label","","উত্তর লিখুন: "+q);lab.setAttribute("for","ca");
   var inp=el("input");inp.id="ca";inp.setAttribute("inputmode","numeric");inp.setAttribute("autocomplete","off");
-  var sp=el("button","","🔊 প্রশ্ন শুনুন");sp.type="button";
+  var sp=el("button","","প্রশ্ন শুনুন");sp.type="button";
   var ok1=el("button","","যাচাই করুন");ok1.type="button";
   var msg=el("div","");msg.setAttribute("role","status");msg.setAttribute("aria-live","polite");
   sp.onclick=function(){
@@ -158,12 +158,12 @@ function emailBox(){
 }
 /* assistant */
 var API="https://script.google.com/macros/s/AKfycbygx8ZJzgNBctpjcXkConElGywXwD-_ukk1J87Syt_NMz5DgJWDxnnDgpSF-DSqTIiB/exec",H=[],busy=false;
-var fb=el("button","fb","💬 সহকারী");fb.type="button";fb.setAttribute("aria-expanded","false");
+var fb=el("button","fb","সহকারী");fb.type="button";fb.setAttribute("aria-expanded","false");
 var ap=el("div","ap");ap.setAttribute("role","dialog");ap.setAttribute("aria-label","মনের আলো সহকারী");
 var al=el("div","al");al.setAttribute("role","log");al.setAttribute("aria-live","polite");
 var ai=el("input");ai.setAttribute("aria-label","আপনার প্রশ্ন");ai.placeholder="প্রশ্ন লিখুন...";ai.maxLength=300;
 var as=el("button","","পাঠান");as.type="button";
-var am=el("button","","🎤 বলে প্রশ্ন");am.type="button";var asp=el("button","","🔊 শুনুন");asp.type="button";var ast=el("button","","⏹ থামান");ast.type="button";var last="";
+var am=el("button","","বলে প্রশ্ন");am.type="button";var asp=el("button","","শুনুন");asp.type="button";var ast=el("button","","থামান");ast.type="button";var last="";
 var ax=el("button","","বন্ধ করুন");ax.type="button";
 ap.appendChild(al);ap.appendChild(ai);ap.appendChild(as);ap.appendChild(am);ap.appendChild(asp);ap.appendChild(ast);ap.appendChild(ax);
 function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="bn-BD";speechSynthesis.speak(u)}catch(e){}}

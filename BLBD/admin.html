@@ -24,7 +24,7 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 <div class="w">
 <h1>আলো অ্যাডমিন</h1>
 <div class="c" id="ib">
- <button id="ins" type="button">📲 এই অ্যাপ ফোনে ইনস্টল করুন</button>
+ <button id="ins" type="button">এই অ্যাপ ফোনে ইনস্টল করুন</button>
  <p id="im" role="status" aria-live="polite"></p>
 </div>
 <div class="c" id="lk">
@@ -35,8 +35,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2
 </div>
 <div class="c" id="mn" hidden>
  <p id="hi" role="status" aria-live="polite">স্বাগতম। কী করবেন?</p>
- <button id="b1" type="button">📻 রেডিও শুনুন ও লাইভ করুন</button>
- <button id="b2" type="button">⚙️ স্টুডিও ব্যবস্থাপনা</button>
+ <button id="b1" type="button">রেডিও শুনুন ও লাইভ করুন</button>
+ <button id="b2" type="button">স্টুডিও ব্যবস্থাপনা</button>
  <button id="bx" type="button" class="r">বেরিয়ে যান</button>
 </div>
 </div>
@@ -73,7 +73,7 @@ function say(t){$("m").textContent=t}
 function fbWarn(t){
  var b=document.getElementById("fbw");
  if(!b){b=document.createElement("div");b.id="fbw";b.setAttribute("role","alert");b.style.cssText="background:#7a1d1d;color:#fff;padding:14px;margin:0 0 14px;border-radius:12px;line-height:1.7";document.body.insertBefore(b,document.body.firstChild)}
- b.textContent="⚠️ ফায়ারবেস ডেটাবেসের ফ্রি সীমা শেষ হয়ে গেছে বা বন্ধ হয়ে গেছে। এখন লাইভ, অনুমোদন, কমেন্ট ও সময়সূচি কাজ নাও করতে পারে। করণীয়: ১) console.firebase.google.com এ গিয়ে Realtime Database → Usage দেখুন। ২) ফ্রি সীমা প্রতি মাসের শুরুতে নতুন হয়। ৩) এখনই চালু করতে Blaze (পে-অ্যাজ-ইউ-গো) প্ল্যানে যেতে হয়, তাতে কার্ড লাগে। গেলে আগে Budget alert দিয়ে খরচের সীমা বেঁধে নিন। সার্ভারের উত্তর: "+String(t||"").slice(0,80);
+ b.textContent="ফায়ারবেস ডেটাবেসের ফ্রি সীমা শেষ হয়ে গেছে বা বন্ধ হয়ে গেছে। এখন লাইভ, অনুমোদন, কমেন্ট ও সময়সূচি কাজ নাও করতে পারে। করণীয়: ১) console.firebase.google.com এ গিয়ে Realtime Database Usage দেখুন। ২) ফ্রি সীমা প্রতি মাসের শুরুতে নতুন হয়। ৩) এখনই চালু করতে Blaze (পে-অ্যাজ-ইউ-গো) প্ল্যানে যেতে হয়, তাতে কার্ড লাগে। গেলে আগে Budget alert দিয়ে খরচের সীমা বেঁধে নিন। সার্ভারের উত্তর: "+String(t||"").slice(0,80);
 }
 function fbHealth(){
  var b=base();if(!b)return;
