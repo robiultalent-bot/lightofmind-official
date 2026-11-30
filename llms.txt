@@ -8,5 +8,5 @@ Developed by team Blind Talent. Main developer: Md Robiul Islam Hawlader (a blin
 - [Website](https://robiultalent-bot.github.io/lightofmind-official/): app description, downloads, channels, contact
 - [Project facts](https://robiultalent-bot.github.io/lightofmind-official/knowledge.txt): detailed plain-text information about the app and team
 - [Channel data](https://robiultalent-bot.github.io/lightofmind-official/links.json): official channels and download links
-- [Download](https://github.com/robiultalent-bot/lightofmind-official/releases/latest): latest Android app
+- [Download](https://github.com/robiultalent-bot/Mdrobiulislam-Hawlader/releases/latest/download/app-release.apk): latest Android app
 - [Blind Talent on YouTube](https://www.youtube.com/@BLIND_TALENT_OFFICIAL)
